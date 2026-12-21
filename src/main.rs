@@ -1,49 +1,33 @@
-use std::io::{Write};
-use std::net::{TcpListener, TcpStream};
-use std::thread;
-use std::time::Duration;
-mod http_parser;
-mod http_response;
-mod router;
+use std::sync::{Arc, Mutex};
 
-fn main() {
-    let listener = TcpListener::bind("127.0.0.1:8080").unwrap();
-    println!("Server running at http://127.0.0.1:8080");
+use axum::{extract::State, routing::get, response::Json, Router,};
+use serde_json::{json, Value};
+use sysinfo::System;
 
-    for stream in listener.incoming() {
-        match stream {
-            Ok(stream) => {
-                thread::spawn(move || handle_connection(stream));
-            }
-            Err(e) => eprintln!("Error: {}", e),
-        }
-    }
+type SharedSystem = Arc<Mutex<System>>;
+
+#[tokio::main]
+async fn main() {
+    // build our application with a single route
+    let sys: SharedSystem = Arc::new(Mutex::new(System::new_all().expect("REASON")));
+    let app = Router::new()
+        .route("/", get(|| async { "Hello, World!" }))
+        .route("/memory", get(get_memory))
+        .with_state(sys);
+
+    // run our app with hyper, listening globally on port 3000
+    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
+    axum::serve(listener, app).await.unwrap();
 }
 
+async fn get_memory(State(sys): State<SharedSystem>) -> Json<Value>{
+    let mut sys = sys.lock().unwrap();
+    sys.refresh_memory();
 
-fn handle_connection(mut stream: TcpStream) {
-    stream.set_read_timeout(Some(Duration::from_secs(5))).ok();
-
-    loop {
-        let request = match http_parser::parse_request(&mut stream) {
-            Some(req) => req,
-            None => break,
-        };
-
-        let keep_alive = request.headers
-            .get("connection")
-            .map(|v| v.to_lowercase() != "close")
-            .unwrap_or(true);
-
-        let (status, text, body) = router::route_request(&request);
-        let response = http_response::build_response(status, text, &body, keep_alive);
-
-        if stream.write_all(response.as_bytes()).is_err() {
-            break;
-        }
-
-        if !keep_alive {
-            break;
-        }
-    }
+    Json(json!({ 
+        "total": sys.total_memory(), 
+        "used": sys.used_memory(),
+        "total_swap": sys.total_swap(),
+        "used_swap": sys.used_swap()
+    }))
 }
