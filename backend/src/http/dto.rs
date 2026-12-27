@@ -1,0 +1,22 @@
+use serde::Serialize;
+
+use crate::domain::metrics::Metrics;
+
+#[derive(Serialize)]
+pub struct MetricsDto {
+    cpu_percent: f32,
+    memory_used_bytes: u64,
+    memory_total_bytes: u64,
+    memory_percent: f32,
+}
+
+impl From<Metrics> for MetricsDto {
+    fn from(m: Metrics) -> Self {
+        Self {
+            memory_percent: m.memory_percent(),
+            cpu_percent: m.cpu_percent,
+            memory_used_bytes: m.memory_used_bytes,
+            memory_total_bytes: m.memory_total_bytes,
+        }
+    }
+}
