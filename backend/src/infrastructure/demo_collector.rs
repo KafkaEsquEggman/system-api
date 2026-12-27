@@ -15,7 +15,7 @@ impl Collector for DemoCollector {
             memory_used_bytes: 6 * 1024 * 1024 * 1024,
             memory_total_bytes: 16 * 1024 * 1024 * 1024,
             uptime_secs: 3890283023,
-            temperature_celsius: Some(65.0)
+            temperature_celsius: Some(65.0),
         }
     }
 }
