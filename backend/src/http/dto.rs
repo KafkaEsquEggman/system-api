@@ -8,6 +8,8 @@ pub struct MetricsDto {
     memory_used_bytes: u64,
     memory_total_bytes: u64,
     memory_percent: f32,
+    uptime_secs: u64,
+    temperature_celsius: Option<f32>
 }
 
 impl From<Metrics> for MetricsDto {
@@ -17,6 +19,8 @@ impl From<Metrics> for MetricsDto {
             cpu_percent: m.cpu_percent,
             memory_used_bytes: m.memory_used_bytes,
             memory_total_bytes: m.memory_total_bytes,
+            uptime_secs: m.uptime_secs,
+            temperature_celsius: m.temperature_celsius
         }
     }
 }

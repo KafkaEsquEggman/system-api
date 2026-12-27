@@ -14,6 +14,8 @@ impl Collector for DemoCollector {
             cpu_percent: 40.0 + 25.0 * wave,
             memory_used_bytes: 6 * 1024 * 1024 * 1024,
             memory_total_bytes: 16 * 1024 * 1024 * 1024,
+            uptime_secs: 3890283023,
+            temperature_celsius: Some(65.0)
         }
     }
 }
