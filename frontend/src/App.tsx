@@ -1,4 +1,3 @@
-import DemoBanner from './features/info/DemoBanner'
 import MetricsDashboard from './features/metrics/MetricsDashboard'
 
 function App() {
