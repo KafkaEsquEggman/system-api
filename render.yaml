@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: talaia
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DEMO
+        value: "true"
+      - key: PORT
+        value: "8080"
