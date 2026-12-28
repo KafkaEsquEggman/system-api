@@ -22,10 +22,25 @@ export default function CpuChart({ history }: CpuChartProps){
                     type="number"
                     domain={["dataMin", "dataMax"]}
                     tickFormatter={(t) => new Date(t).toLocaleTimeString()} 
+                    stroke="#94a3b8"
+                    fontSize={12}
+                    minTickGap={40}
                     />
-                <YAxis domain={[0,100]} width="auto"/>
-                <Line dataKey="cpu" type="monotone" isAnimationActive={false} dot={false}>
-                </Line>
+                <YAxis 
+                    domain={[0,100]} 
+                    width={40} 
+                    stroke="#94a3b8"
+                    fontSize={12}
+                    unit="%"
+                />
+                <Line 
+                    dataKey="cpu" 
+                    type="monotone" 
+                    isAnimationActive={false} 
+                    dot={false} 
+                    stroke="#34d399" 
+                    strokeWidth={2}
+                />
             </LineChart>
         </ResponsiveContainer>
 
