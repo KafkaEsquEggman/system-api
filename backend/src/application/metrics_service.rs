@@ -30,7 +30,7 @@ impl MetricsService {
         self.latest.borrow().clone()
     }
 
-    pub fn subscribe(&self) -> watch::Receiver<Metrics>{
+    pub fn subscribe(&self) -> watch::Receiver<Metrics> {
         self.latest.clone()
     }
 }

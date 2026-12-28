@@ -33,7 +33,6 @@ impl SystemCollector {
 
 impl Collector for SystemCollector {
     fn collect(&mut self) -> Metrics {
-        
         self.system.refresh_cpu_usage();
         self.system.refresh_memory();
 
