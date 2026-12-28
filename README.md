@@ -9,7 +9,7 @@ React. Both ship as a single Docker image.
 The demo mode serves simulated data, so it runs anywhere:
 
 ```sh
-docker build -t system-tracker .
+docker build -t talaia .
 docker run --rm --init -p 8080:8080 -e DEMO=true system-tracker
 ```
 

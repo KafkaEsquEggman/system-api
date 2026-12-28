@@ -13,10 +13,10 @@ RUN cargo build --release --locked
 
 FROM debian:trixie-slim
 WORKDIR /app
-COPY --from=backend /app/target/release/backend /usr/local/bin/system-tracker
+COPY --from=backend /app/target/release/backend /usr/local/bin/talaia
 COPY --from=frontend /app/dist ./dist
 ENV ADDR="0.0.0.0:8080"
 ENV STATIC_DIR="/app/dist"
 USER nobody
 EXPOSE 8080 
-CMD ["system-tracker"]
+CMD ["talaia"]
