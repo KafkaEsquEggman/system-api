@@ -55,6 +55,7 @@ The Docker image sets `ADDR` and `STATIC_DIR` for you.
 | `GET /api/health`  | Returns `{"status":"ok"}`                        |
 | `GET /api/metrics` | Latest reading, as JSON                          |
 | `GET /api/stream`  | One reading per second, as Server-Sent Events    |
+| `GET /api/info`    | Tells whether the server runs in demo mode       |
 
 ```json
 {
