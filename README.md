@@ -4,6 +4,9 @@ A small dashboard that shows how a Linux machine is doing, live: CPU, memory,
 temperature and uptime. The backend is written in Rust and the frontend in
 React. Both ship as a single Docker image.
 
+**[Live demo](https://talaia.onrender.com)** (simulated data; the first
+load can take about a minute while the server wakes up)
+
 ## Try it
 
 The demo mode serves simulated data, so it runs anywhere:
@@ -131,7 +134,7 @@ bun run build
 
 - [x] Current metrics
 - [x] Live updates and CPU chart
-- [ ] Public demo
+- [x] Public demo
 - [ ] Service checks (is Jellyfin up?)
 - [ ] History: last hour, day and week
 - [ ] Alerts
