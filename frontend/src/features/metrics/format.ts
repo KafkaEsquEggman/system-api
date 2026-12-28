@@ -7,6 +7,6 @@ export function formatUptime(secs: number): string{
     return `${d}d ${h}h ${m}m ${s}s`;
 }
 
-export function bytesToGib(ram: number): number{
-    return (ram / (1000 * 1000 * 1000))
+export function bytesToGib(bytes: number): number{
+   return bytes / 1024 ** 3;
 }

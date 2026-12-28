@@ -117,9 +117,11 @@ dependencies = [
  "axum",
  "clap",
  "serde",
+ "serde_json",
  "sysinfo",
  "tokio",
  "tokio-stream",
+ "tower",
  "tower-http",
 ]
 

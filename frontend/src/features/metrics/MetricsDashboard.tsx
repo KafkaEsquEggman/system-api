@@ -27,7 +27,7 @@ export default function MetricsDashboard() {
             <CpuChart history={history}/>
             <MetricCard 
                 title="Ram" 
-                value={`${formattedUsedRam.toFixed(1)} / ${formattedTotalRam.toFixed(1)} GB - ${data.memory_percent.toFixed(1)} %`}
+                value={`${formattedUsedRam.toFixed(1)} / ${formattedTotalRam.toFixed(1)} GiB - ${data.memory_percent.toFixed(1)} %`}
             />
             <MetricCard 
                 title="Temperature" 
