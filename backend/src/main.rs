@@ -19,7 +19,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
 
     let metrics = MetricsService::start(collector, Duration::from_secs(1));
-    let app = router::build(AppState {  metrics: metrics, demo: config.demo }, &config.static_dir);
+    let app = router::build(
+        AppState {
+            metrics,
+            demo: config.demo,
+        },
+        &config.static_dir,
+    );
 
     let listener = tokio::net::TcpListener::bind(config.addr).await?;
     println!("Talaia listening on http://{}", listener.local_addr()?);
