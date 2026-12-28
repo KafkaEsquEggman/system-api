@@ -1,4 +1,4 @@
-# System Tracker
+# Talaia
 
 A small dashboard that shows how a Linux machine is doing, live: CPU, memory,
 temperature and uptime. The backend is written in Rust and the frontend in
@@ -10,7 +10,7 @@ The demo mode serves simulated data, so it runs anywhere:
 
 ```sh
 docker build -t talaia .
-docker run --rm --init -p 8080:8080 -e DEMO=true system-tracker
+docker run --rm --init -p 8080:8080 -e DEMO=true talaia
 ```
 
 Then open <http://localhost:8080>.
