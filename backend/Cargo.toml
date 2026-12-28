@@ -8,3 +8,4 @@ sysinfo = "^0.40.5"
 axum = "^0.8.9"
 tokio = { version = "^1", features = ["full"]}
 serde = {version = "^1.0.157", features =["derive"]}
+tokio-stream = { version = "0.1.19", features = ["sync"] }

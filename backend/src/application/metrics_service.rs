@@ -29,4 +29,8 @@ impl MetricsService {
     pub fn current(&self) -> Metrics {
         self.latest.borrow().clone()
     }
+
+    pub fn subscribe(&self) -> watch::Receiver<Metrics>{
+        self.latest.clone()
+    }
 }
