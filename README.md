@@ -1,5 +1,7 @@
 # Talaia
 
+![Talaia dashboard showing CPU, memory, temperature and uptime](docs/screenshot.png)
+
 A small dashboard that shows how a Linux machine is doing, live: CPU, memory,
 temperature and uptime. The backend is written in Rust and the frontend in
 React. Both ship as a single Docker image.

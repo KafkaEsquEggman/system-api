@@ -1,0 +1,1 @@
+We use SSE instead of websockets because the connection is unidirectional and the browser reconnects by itself.
