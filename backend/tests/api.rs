@@ -14,16 +14,20 @@ use backend::{
 use serde_json::{Value, json};
 use tower::ServiceExt;
 
-fn app() -> Router {
+fn app(demo: bool) -> Router {
     let collector = Box::new(DemoCollector::default());
     let metrics = MetricsService::start(collector, Duration::from_secs(1));
 
-    router::build(AppState { metrics }, Path::new("does-not-exist"))
+    router::build(AppState { metrics, demo }, Path::new("does-not-exist"))
 }
 
 async fn get(path: &str) -> Response {
+    get_from(app(true), path).await
+}
+
+async fn get_from(app: Router, path: &str) -> Response {
     let request = Request::get(path).body(Body::empty()).unwrap();
-    app().oneshot(request).await.unwrap()
+    app.oneshot(request).await.unwrap()
 }
 
 async fn json_body(response: Response) -> Value {
@@ -71,4 +75,14 @@ async fn unknown_route_returns_404() {
     let response = get("/api/nope").await;
 
     assert_eq!(response.status(), StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn info_reports_the_configured_mode() {
+    for demo in [true, false] {
+        let response = get_from(app(demo), "/api/info").await;
+
+        assert_eq!(response.status(), StatusCode::OK);
+        assert_eq!(json_body(response).await, json!({ "demo": demo }));
+    }
 }
