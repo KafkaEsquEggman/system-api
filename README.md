@@ -1,6 +1,13 @@
-# Talaia
-
-![Talaia dashboard showing CPU, memory, temperature and uptime](docs/screenshot.png)
+<h1>
+  
+<picture>
+    
+<source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    
+<img src="docs/logo-light.svg" alt="Talaia" height="64">
+  
+</picture>
+</h1>
 
 A small dashboard that shows how a Linux machine is doing, live: CPU, memory,
 temperature and uptime. The backend is written in Rust and the frontend in
@@ -8,6 +15,8 @@ React. Both ship as a single Docker image.
 
 **[Live demo](https://talaia.onrender.com)** (simulated data; the first
 load can take about a minute while the server wakes up)
+
+![Talaia dashboard showing CPU, memory, temperature and uptime](docs/screenshot.png)
 
 ## Try it
 
