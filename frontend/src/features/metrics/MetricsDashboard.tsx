@@ -5,6 +5,7 @@ import { formatUptime, bytesToGib } from "./format"
 import CpuChart from "./components/CpuChart";
 import DemoBanner from "../info/DemoBanner";
 import LiveIndicator from "./components/LiveIndicator";
+import TalaiaLogo from "@/src/assets/logo/logo-fons-fosc.svg"
 
 export default function MetricsDashboard() {
     const { data, isPending } = useMetrics();
@@ -20,7 +21,7 @@ export default function MetricsDashboard() {
     return (
         <div className="space-y-6">
             <header className="flex items-center justify-between">
-                <h1 className="text-2xl font-bold">Talaia</h1>
+                <h1><img src={TalaiaLogo} alt="Talaia" className="h-10 w-auto"/></h1>
                 <div className="flex items-center gap-2">
                     <LiveIndicator isLive={isLive}/>
                     {isLive ? <p>Live</p> : <p>Reconnecting...</p>}
