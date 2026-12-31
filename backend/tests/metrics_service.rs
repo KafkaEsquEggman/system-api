@@ -20,6 +20,7 @@ impl Collector for FakeCollector {
             memory_total_bytes: 0,
             uptime_secs: 0,
             temperature_celsius: None,
+            disks: Vec::new(),
         }
     }
 }

@@ -1,4 +1,7 @@
-use crate::{application::ports::Collector, domain::metrics::Metrics};
+use crate::{
+    application::ports::Collector,
+    domain::metrics::{Disk, Metrics},
+};
 
 const GIB: u64 = 1024 * 1024 * 1024;
 
@@ -19,6 +22,18 @@ impl Collector for DemoCollector {
             memory_total_bytes: 16 * GIB,
             uptime_secs: 12 * 24 * 3600 + 15 * 3600 + 200 + u64::from(self.tick),
             temperature_celsius: Some(60.0 + 5.0 * wave),
+            disks: vec![
+                Disk {
+                    mount_point: "/".to_string(),
+                    used_bytes: 78 * GIB,
+                    total_bytes: 120 * GIB,
+                },
+                Disk {
+                    mount_point: "/mnt/media".to_string(),
+                    used_bytes: 1690 * GIB,
+                    total_bytes: 1863 * GIB,
+                },
+            ],
         }
     }
 }

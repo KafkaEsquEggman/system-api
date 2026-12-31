@@ -75,7 +75,15 @@ The Docker image sets `ADDR` and `STATIC_DIR` for you.
   "memory_total_bytes": 16661897216,
   "memory_percent": 45.8,
   "uptime_secs": 36885,
-  "temperature_celsius": 67.9
+  "temperature_celsius": 67.9,
+  "disks": [
+    {
+        "mount_point": "/",
+        "used_bytes": 1090972389376,
+        "total_bytes": 1997621166080,
+        "used_percent": 54.6
+    }
+]
 }
 ```
 

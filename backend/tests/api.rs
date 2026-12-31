@@ -56,6 +56,7 @@ async fn metrics_returns_all_fields() {
         "memory_percent",
         "uptime_secs",
         "temperature_celsius",
+        "disks",
     ] {
         assert!(body.get(field).is_some(), "missing field: {field}");
     }

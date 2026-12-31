@@ -1,10 +1,16 @@
-use sysinfo::{Components, System};
+use sysinfo::{Components, DiskRefreshKind, Disks, System};
 
-use crate::{application::ports::Collector, domain::metrics::Metrics};
+use std::collections::HashSet;
+
+use crate::{
+    application::ports::Collector,
+    domain::metrics::{Disk, Metrics},
+};
 
 pub struct SystemCollector {
     system: System,
     components: Option<Components>,
+    disks: Option<Disks>,
 }
 
 impl SystemCollector {
@@ -14,6 +20,7 @@ impl SystemCollector {
         Ok(Self {
             system,
             components: Components::new_with_refreshed_list().ok(),
+            disks: Disks::new_with_refreshed_list().ok(),
         })
     }
 
@@ -29,6 +36,25 @@ impl SystemCollector {
         }
         max
     }
+
+    fn read_disks(&mut self) -> Vec<Disk> {
+        let Some(disks) = self.disks.as_mut() else {
+            return Vec::new();
+        };
+        disks.refresh_specifics(true, DiskRefreshKind::nothing().with_storage());
+
+        let mut seen = HashSet::new();
+        disks
+            .iter()
+            .filter(|disk| disk.total_space() != 0 && !disk.is_read_only())
+            .filter(|disk| seen.insert(disk.name().to_os_string()))
+            .map(|disk| Disk {
+                mount_point: disk.mount_point().display().to_string(),
+                used_bytes: disk.total_space().saturating_sub(disk.available_space()),
+                total_bytes: disk.total_space(),
+            })
+            .collect()
+    }
 }
 
 impl Collector for SystemCollector {
@@ -42,6 +68,7 @@ impl Collector for SystemCollector {
             memory_total_bytes: self.system.total_memory(),
             uptime_secs: System::uptime().unwrap_or(0),
             temperature_celsius: self.max_temperature(),
+            disks: self.read_disks(),
         }
     }
 }
