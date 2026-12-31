@@ -17,3 +17,7 @@ export function formatBytes(bytes: number): string{
 
     return `${value.toFixed(1)} ${units[index]}`;
 }
+
+export function formatSpeed(bytesPerSec: number): string {
+    return `${formatBytes(bytesPerSec)}/s`;
+}

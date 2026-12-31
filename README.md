@@ -162,7 +162,7 @@ numbers.
 - [x] Current metrics
 - [x] Live updates and CPU chart
 - [x] Public demo
-- [ ] Disk and network usage
+- [x] Disk and network usage
 - [ ] Service checks (is Jellyfin up?)
 - [ ] History: last hour, day and week
 - [ ] Incident timeline: what happened, when, and which process caused it

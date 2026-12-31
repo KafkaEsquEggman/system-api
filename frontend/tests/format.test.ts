@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatBytes, formatUptime } from "../src/features/metrics/format";
+import { formatBytes, formatSpeed, formatUptime } from "../src/features/metrics/format";
 
 describe("formatUptime", () => {
   it.each([
@@ -24,5 +24,15 @@ describe("formatBytes", () => {
     [1024 ** 5, "1.0 PiB"],
   ])("formats %i bytes as %s", (bytes, expected) => {
     expect(formatBytes(bytes)).toBe(expected);
+  });
+});
+
+describe("formatSpeed", () => {
+  it.each([
+    [0, "0 B/s"],
+    [524288, "512.0 KiB/s"],
+    [3145728, "3.0 MiB/s"],
+  ])("formats %i bytes per second as %s", (bytesPerSec, expected) => {
+    expect(formatSpeed(bytesPerSec)).toBe(expected);
   });
 });

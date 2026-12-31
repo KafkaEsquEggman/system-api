@@ -6,6 +6,7 @@ export type Metrics = {
     uptime_secs: number,
     temperature_celsius: number | null,
     disks: Disk[],
+    network: Network | null, 
 };
 
 export type Disk = {
@@ -13,6 +14,11 @@ export type Disk = {
     used_bytes: number,
     total_bytes: number,
     used_percent: number,
+}
+
+export type Network = {
+    received_bytes_per_sec: number,
+    sent_bytes_per_sec: number,
 }
 
 export async function fetchMetrics(): Promise<Metrics> {

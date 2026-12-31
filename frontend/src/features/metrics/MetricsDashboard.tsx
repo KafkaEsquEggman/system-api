@@ -7,6 +7,7 @@ import DemoBanner from "@/src/features/info/DemoBanner";
 import LiveIndicator from "@/src/features/metrics/components/LiveIndicator";
 import TalaiaLogo from "@/src/assets/logo/logo-fons-fosc.svg"
 import DiskPanel from "@/src/features/metrics/components/DiskPanel";
+import NetworkPanel from "@/src/features/metrics/components/NetworkPanel";
 
 export default function MetricsDashboard() {
     const { data, isPending } = useMetrics();
@@ -50,6 +51,7 @@ export default function MetricsDashboard() {
                 />
             </div>
             <DiskPanel disks={data.disks} />
+            <NetworkPanel network={data.network} />
             <div className="rounded-xl border border-slate-800 bg-slate-900 p-5">
                 <h2 className="mb-4 text-sm text-slate-400">CPU, last minute</h2>
                 <CpuChart history={history}/>
