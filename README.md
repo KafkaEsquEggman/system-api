@@ -78,12 +78,16 @@ The Docker image sets `ADDR` and `STATIC_DIR` for you.
   "temperature_celsius": 67.9,
   "disks": [
     {
-        "mount_point": "/",
-        "used_bytes": 1090972389376,
-        "total_bytes": 1997621166080,
-        "used_percent": 54.6
+      "mount_point": "/",
+      "used_bytes": 1090972389376,
+      "total_bytes": 1997621166080,
+      "used_percent": 54.6
     }
-]
+  ],
+  "network": {
+    "received_bytes_per_sec": 3145728,
+    "sent_bytes_per_sec": 524288
+  }
 }
 ```
 

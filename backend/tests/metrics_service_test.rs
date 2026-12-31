@@ -21,6 +21,7 @@ impl Collector for FakeCollector {
             uptime_secs: 0,
             temperature_celsius: None,
             disks: Vec::new(),
+            network: None,
         }
     }
 }

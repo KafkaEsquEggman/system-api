@@ -1,16 +1,18 @@
-use sysinfo::{Components, DiskRefreshKind, Disks, System};
+use std::{collections::HashSet, ffi::OsStr, path::Path, time::Instant};
 
-use std::collections::HashSet;
+use sysinfo::{Components, DiskRefreshKind, Disks, Networks, System};
 
 use crate::{
     application::ports::Collector,
-    domain::metrics::{Disk, Metrics},
+    domain::{disk::Disk, metrics::Metrics, network::Network},
 };
 
 pub struct SystemCollector {
     system: System,
     components: Option<Components>,
     disks: Option<Disks>,
+    networks: Option<Networks>,
+    network_read_at: Option<Instant>,
 }
 
 impl SystemCollector {
@@ -21,6 +23,8 @@ impl SystemCollector {
             system,
             components: Components::new_with_refreshed_list().ok(),
             disks: Disks::new_with_refreshed_list().ok(),
+            networks: Networks::new_with_refreshed_list().ok(),
+            network_read_at: None,
         })
     }
 
@@ -55,6 +59,23 @@ impl SystemCollector {
             })
             .collect()
     }
+
+    fn read_network(&mut self) -> Option<Network> {
+        let networks = self.networks.as_mut()?;
+        networks.refresh(true);
+        let previous = self.network_read_at.replace(Instant::now())?;
+
+        let mut received = 0;
+        let mut sent = 0;
+        for (name, data) in networks.iter() {
+            if is_physical_network(name) {
+                received += data.received();
+                sent += data.transmitted();
+            }
+        }
+
+        Network::from_totals(received, sent, previous.elapsed())
+    }
 }
 
 impl Collector for SystemCollector {
@@ -69,6 +90,14 @@ impl Collector for SystemCollector {
             uptime_secs: System::uptime().unwrap_or(0),
             temperature_celsius: self.max_temperature(),
             disks: self.read_disks(),
+            network: self.read_network(),
         }
     }
+}
+
+fn is_physical_network(interface: &OsStr) -> bool {
+    Path::new("/sys/class/net")
+        .join(interface)
+        .join("device")
+        .exists()
 }

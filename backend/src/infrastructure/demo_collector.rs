@@ -1,6 +1,6 @@
 use crate::{
     application::ports::Collector,
-    domain::metrics::{Disk, Metrics},
+    domain::{disk::Disk, metrics::Metrics, network::Network},
 };
 
 const GIB: u64 = 1024 * 1024 * 1024;
@@ -34,6 +34,10 @@ impl Collector for DemoCollector {
                     total_bytes: 1863 * GIB,
                 },
             ],
+            network: Some(Network {
+                received_bytes_per_sec: ((3.0 * 1024.0 * 1024.0) + f64::from(wave)) as u64,
+                sent_bytes_per_sec: ((0.5 * 1024.0 * 1024.0) + f64::from(wave)) as u64,
+            }),
         }
     }
 }
