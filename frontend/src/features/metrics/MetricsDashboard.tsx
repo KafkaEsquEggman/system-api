@@ -38,7 +38,7 @@ export default function MetricsDashboard() {
                 <MetricCard 
                     title="Memory" 
                     value={`${data.memory_percent.toFixed(1)} %`}
-                    detail = {`${formattedUsedRam} / ${formattedTotalRam} GiB`}
+                    detail = {`${formattedUsedRam} / ${formattedTotalRam}`}
                 />
                 <MetricCard 
                     title="Temperature" 
