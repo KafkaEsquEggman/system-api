@@ -5,7 +5,15 @@ export type Metrics = {
     memory_percent: number,
     uptime_secs: number,
     temperature_celsius: number | null,
+    disks: Disk[],
 };
+
+export type Disk = {
+    mount_point: string,
+    used_bytes: number,
+    total_bytes: number,
+    used_percent: number,
+}
 
 export async function fetchMetrics(): Promise<Metrics> {
   const res = await fetch("/api/metrics");

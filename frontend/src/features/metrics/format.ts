@@ -7,6 +7,13 @@ export function formatUptime(secs: number): string{
     return `${d}d ${h}h ${m}m ${s}s`;
 }
 
-export function bytesToGib(bytes: number): number{
-   return bytes / 1024 ** 3;
+export function formatBytes(bytes: number): string{
+    if (bytes === 0) return "0 B";
+
+    const units = ["B", "KiB", "MiB", "GiB", "TiB", "PiB"];
+    const index = Math.floor(Math.log(bytes) / Math.log(1024));
+
+    const value = bytes / Math.pow(1024, index);
+
+    return `${value.toFixed(1)} ${units[index]}`;
 }

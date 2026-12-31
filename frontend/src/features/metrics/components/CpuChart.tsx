@@ -1,5 +1,5 @@
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis } from "recharts";
-import type { MetricsPoint } from "../useMetricsStream";
+import type { MetricsPoint } from "@/src/features/metrics/useMetricsStream";
 
 interface CpuChartProps {
   history: MetricsPoint[];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bytesToGib, formatUptime } from "../src/features/metrics/format";
+import { formatBytes, formatUptime } from "../src/features/metrics/format";
 
 describe("formatUptime", () => {
   it.each([
@@ -12,10 +12,17 @@ describe("formatUptime", () => {
   });
 });
 
-describe("bytesToGib", () => {
-  it("converts bytes to GiB", () => {
-    expect(bytesToGib(0)).toBe(0);
-    expect(bytesToGib(1024 ** 3)).toBe(1);
-    expect(bytesToGib(1.5 * 1024 ** 3)).toBe(1.5);
+describe("formatBytes", () => {
+  it.each([
+    [0, "0 B"],
+    [2048, "2.0 KiB"],
+    [1024 ** 2, "1.0 MiB"],
+    [54636544, "52.1 MiB"],
+    [1024 ** 3, "1.0 GiB"],
+    [1090972389376, "1016.0 GiB"],
+    [1997621166080, "1.8 TiB"],
+    [1024 ** 5, "1.0 PiB"],
+  ])("formats %i bytes as %s", (bytes, expected) => {
+    expect(formatBytes(bytes)).toBe(expected);
   });
 });

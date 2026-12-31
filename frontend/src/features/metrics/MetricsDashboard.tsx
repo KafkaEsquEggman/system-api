@@ -1,11 +1,12 @@
-import MetricCard from "./components/MetricCard"
-import { useMetrics } from "./useMetrics"
+import MetricCard from "@/src/features/metrics/components/MetricCard"
+import { useMetrics } from "@/src/features/metrics/useMetrics"
 import { useMetricsStream } from "./useMetricsStream";
-import { formatUptime, bytesToGib } from "./format"
-import CpuChart from "./components/CpuChart";
-import DemoBanner from "../info/DemoBanner";
-import LiveIndicator from "./components/LiveIndicator";
+import { formatUptime, formatBytes } from "./format"
+import CpuChart from "@/src/features/metrics/components/CpuChart";
+import DemoBanner from "@/src/features/info/DemoBanner";
+import LiveIndicator from "@/src/features/metrics/components/LiveIndicator";
 import TalaiaLogo from "@/src/assets/logo/logo-fons-fosc.svg"
+import DiskPanel from "@/src/features/metrics/components/DiskPanel";
 
 export default function MetricsDashboard() {
     const { data, isPending } = useMetrics();
@@ -14,8 +15,8 @@ export default function MetricsDashboard() {
     if (isPending) return <p>Loading...</p>;
     if (!data) return <p>Error connecting to server</p>;
 
-    const formattedUsedRam = bytesToGib(data.memory_used_bytes);
-    const formattedTotalRam = bytesToGib(data.memory_total_bytes);
+    const formattedUsedRam = formatBytes(data.memory_used_bytes);
+    const formattedTotalRam = formatBytes(data.memory_total_bytes);
     const formattedUptime = formatUptime(data.uptime_secs);
 
     return (
@@ -37,7 +38,7 @@ export default function MetricsDashboard() {
                 <MetricCard 
                     title="Memory" 
                     value={`${data.memory_percent.toFixed(1)} %`}
-                    detail = {`${formattedUsedRam.toFixed(1)} / ${formattedTotalRam.toFixed(1)} GiB`}
+                    detail = {`${formattedUsedRam} / ${formattedTotalRam} GiB`}
                 />
                 <MetricCard 
                     title="Temperature" 
@@ -48,6 +49,7 @@ export default function MetricsDashboard() {
                     value={formattedUptime}
                 />
             </div>
+            <DiskPanel disks={data.disks} />
             <div className="rounded-xl border border-slate-800 bg-slate-900 p-5">
                 <h2 className="mb-4 text-sm text-slate-400">CPU, last minute</h2>
                 <CpuChart history={history}/>
