@@ -92,6 +92,7 @@ The Docker image sets `ADDR` and `STATIC_DIR` for you.
 ```
 
 `temperature_celsius` is `null` when the machine exposes no sensor.
+`network` is `null` until there are two readings to compare.
 
 ## How it works
 

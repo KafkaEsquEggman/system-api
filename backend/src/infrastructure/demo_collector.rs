@@ -4,6 +4,7 @@ use crate::{
 };
 
 const GIB: u64 = 1024 * 1024 * 1024;
+const MIB: f64 = 1024.0 * 1024.0;
 
 #[derive(Default)]
 pub struct DemoCollector {
@@ -35,8 +36,8 @@ impl Collector for DemoCollector {
                 },
             ],
             network: Some(Network {
-                received_bytes_per_sec: ((3.0 * 1024.0 * 1024.0) + f64::from(wave)) as u64,
-                sent_bytes_per_sec: ((0.5 * 1024.0 * 1024.0) + f64::from(wave)) as u64,
+                received_bytes_per_sec: ((3.0 + f64::from(wave)) * MIB) as u64,
+                sent_bytes_per_sec: ((0.8 + 0.3 * f64::from(wave)) * MIB) as u64,
             }),
         }
     }
